@@ -1,0 +1,10 @@
+apiVersion: v2
+name: value-evidence-scorer
+description: Evidence-first ROI scorecard — six invariants decide whether a value claim is defensible, on Red Hat OpenShift
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: praxis-lab factory
+    url: https://github.com/jkershawrh/praxis-lab
+keywords: [roi, value-evidence, scorecard, openshift-ai, quickstart]

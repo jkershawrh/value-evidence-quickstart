@@ -1,0 +1,32 @@
+replicaCount: 1
+
+image:
+  repository: value-evidence-scorer
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+policy:
+  # Mounted as ConfigMap policy.yaml — evidence-kind confidence weights
+  config: |
+    evidence_confidence:
+      customer-telemetry: 0.9
+      customer-input: 0.7
+      benchmark: 0.4
+      vendor-claim: 0.1
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1000m
+    memory: 256Mi
+
+route:
+  enabled: true
+  tls:
+    termination: edge

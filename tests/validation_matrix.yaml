@@ -1,0 +1,37 @@
+stages:
+  - stage: stage_0_contracts
+    description: The OpenAPI contract is loadable and declares the six invariants and the evidence-kind taxonomy
+    evidence:
+      - tests/contracts/test_openapi_compliance.py
+    state: green
+
+  - stage: stage_2_unit
+    description: >
+      The six invariants, each test named for what it refuses: wishes
+      with numbers, quiet upgrades, magnitude-based confidence, double
+      counting, draft-claim totals, silent currency conversion.
+    evidence:
+      - tests/unit/test_scorer.py
+    state: green
+
+  - stage: stage_3_integration
+    description: >
+      The CFO conversation over HTTP: slide-claim vs defensible claim,
+      portfolio totals counting only the defensible one, gaps stated.
+    evidence:
+      - tests/integration/test_scorecard.py
+    state: green
+
+  - stage: stage_5_publication
+    description: README documents the env contract, states limits, and carries no credentials
+    evidence:
+      - tests/publication/test_readme.py
+    state: green
+
+  - stage: stage_4_benchmarks
+    description: >
+      Empty until a baseline exists: scorecard computation over large
+      claim sets is the metric that matters before any production claim.
+    evidence:
+      - tests/benchmark_rubric.yaml
+    state: red

@@ -1,0 +1,36 @@
+# Claim registry — public claims this repo may make, and their evidence.
+
+claims:
+  - claim: >
+      The six encoded invariants fire as specified: no-counterfactual
+      claims are directional; the three value figures stay separate;
+      confidence derives from evidence kinds and never from magnitude;
+      shared outcomes cap at 100%; only accepted claims total;
+      mixed-currency totals are refused.
+    evidence: tests/unit/test_scorer.py
+    state: verified
+
+  - claim: >
+      The CFO scenario works over HTTP: a $2M slide-claim with no
+      counterfactual scores directional and $0 in totals, while a $50k
+      evidenced claim counts, reduced by attribution, confidence, and
+      cost-to-realize — with the gaps stated in the scorecard.
+    evidence: tests/integration/test_scorecard.py
+    state: verified
+
+  - claim: >
+      The confidence calibration reflects measured evidence quality.
+    evidence: null
+    state: unverified
+    note: >
+      The weights are declared conventions from the source framework's
+      ADR discipline, not measurements. Do not present them as validated.
+
+  - claim: >
+      Scoring claims this way improves investment decisions.
+    evidence: null
+    state: unverified
+    note: >
+      Plausible and unmeasured; no evaluation with a human baseline
+      exists. The scorer enforces structure; it cannot prove that
+      structured claims are truer ones.

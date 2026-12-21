@@ -1,0 +1,10 @@
+# Policy: evidence-kind confidence weights (Invariant 3's calibration).
+# Every number here is a DECLARED default with a recorded basis — changing
+# one is a decision record, a changelog entry, and a version bump, not a
+# silent edit (the source framework's ADR 0002 rule, kept intact).
+
+evidence_confidence:
+  customer-telemetry: 0.9   # measured in the customer's environment
+  customer-input: 0.7       # stated by the customer, unmeasured
+  benchmark: 0.4            # measured somewhere else, not their workload
+  vendor-claim: 0.1         # someone selling something said so

@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: Value Evidence Scorer
+  version: 1.0.0
+  description: >
+    No ROI without a counterfactual. Value claims pass through six
+    encoded invariants: baseline+counterfactual mandatory; gross,
+    attributable, and confidence-adjusted value stay separate;
+    confidence comes from evidence kinds, never magnitude; shared
+    outcomes cannot exceed 100%; only accepted claims count; mixed
+    currencies are refused, never converted.
+paths:
+  /api/v1/claims:
+    post:
+      summary: Register a value claim
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [claim_id, outcome_id, metric, currency, period]
+              properties:
+                claim_id: {type: string}
+                outcome_id:
+                  type: string
+                  description: stable outcome identity; attribution shares across claims on one outcome are capped at 100% (INV4)
+                metric: {type: string}
+                claimed_value: {type: number}
+                currency: {type: string}
+                period: {type: string}
+                baseline:
+                  type: [object, "null"]
+                  description: required for value eligibility; null makes the claim directional (INV1)
+                counterfactual:
+                  type: [string, "null"]
+                  description: what would have happened otherwise; required for value eligibility (INV1)
+                attribution_share: {type: number}
+                cost_to_realize: {type: number}
+                status:
+                  type: string
+                  enum: [draft, accepted]
+                  description: only accepted claims count in totals (INV8)
+                evidence:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      kind:
+                        type: string
+                        enum: [customer-telemetry, customer-input, benchmark, vendor-claim]
+                      source: {type: string}
+      responses:
+        "201":
+          description: Registered; the response carries the claim's scorecard row.
+        "400":
+          description: Refused — missing outcome identity or duplicate claim.
+  /api/v1/scorecard:
+    get:
+      summary: The scorecard — per-claim verdicts, portfolio totals, stated gaps
+      description: >
+        Portfolio totals count only accepted, value-eligible claims in a
+        single currency and period; everything else is DIRECTIONAL,
+        visible, and worth $0. Totals spanning multiple currencies or
+        periods are REFUSED, never silently converted. Assumptions and
+        missing evidence are exposed alongside results, never hidden.
+      responses:
+        "200":
+          description: The full scorecard.
+  /api/v1/journal:
+    get:
+      summary: Submission journal
+      responses:
+        "200":
+          description: The audit trail.
+  /healthz:
+    get:
+      summary: Liveness and claim count
+      responses:
+        "200":
+          description: OK

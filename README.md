@@ -1,4 +1,5 @@
 # No ROI Without a Counterfactual
+> ✅ Published on [docs.redhat.com/learn/ai-quickstarts](https://www.docs.redhat.com/learn/ai-quickstarts) — part of the **Red Hat AI Quickstart** catalog. Source: `rhpds/showroom` via `ai-quickstart-pub`.
 
 Score value claims on Red Hat OpenShift against six evidence invariants — only ROI with a baseline, counterfactual, and cost-to-realize reaches the portfolio.
 
@@ -265,4 +266,3 @@ Values are never baked into the image; see [Validating the deployment](#validati
 * **Maintenance plan:** Owned by the praxis-lab factory contributors under `jkershawrh/praxis-lab`'s maintainers. The chart's `appVersion` tracks the scorer image; calibration compatibility is validated against the upstream framework's pinned versions in `docs/ARCHITECTURE.md`. Issues and PRs welcome; releases follow `CHANGELOG.md` when present.
 
 > **Status:** `work-in-progress` — not yet submitted to the AI Quickstart Catalog. See `docs/ATTRIBUTION.md` for contributor attributions; `docs/images/architecture.svg` is mermaid-rendered from `docs/ARCHITECTURE.md`.
-
